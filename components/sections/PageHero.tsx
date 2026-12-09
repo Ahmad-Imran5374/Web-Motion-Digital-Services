@@ -14,10 +14,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-40 sm:pb-20 sm:pt-48">
-      <div aria-hidden className="grid-fade absolute inset-0 -z-10" />
-      <div aria-hidden className="absolute -right-24 top-0 -z-10 size-[28rem] rounded-full bg-brand-violet/20 blur-[120px]" />
-      <div aria-hidden className="absolute -left-24 top-24 -z-10 size-[24rem] rounded-full bg-brand-blue/15 blur-[120px]" />
+    <section className="relative isolate pb-16 pt-40 sm:pb-20 sm:pt-48">
       <Container>
         <SectionHeading as="h1" eyebrow={eyebrow} title={title} description={description} />
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}

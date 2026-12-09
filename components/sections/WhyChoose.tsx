@@ -20,10 +20,10 @@ export function WhyChoose() {
             <li key={item.title}>
               <Reveal delay={(i % 2) * 0.07} className="h-full">
                 <div className="surface h-full rounded-3xl p-6">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-brand-electric/15 text-brand-electric">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-primary-soft text-primary">
                     <Check aria-hidden className="size-4" />
                   </span>
-                  <h3 className="mt-5 text-lg font-medium text-white">{item.title}</h3>
+                  <h3 className="mt-5 text-lg font-medium text-foreground">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
                 </div>
               </Reveal>

@@ -6,7 +6,9 @@ export type ServiceIconName =
   | "brain-circuit"
   | "workflow"
   | "server"
-  | "code-xml";
+  | "code-xml"
+  | "clapperboard"
+  | "megaphone";
 
 export type ProcessStep = { title: string; description: string };
 

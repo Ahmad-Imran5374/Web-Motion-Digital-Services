@@ -31,8 +31,8 @@ export function BlogList({ posts, categories }: { posts: PostSummary[]; categori
             onClick={() => setActive(c)}
             className={`rounded-full border px-4 py-2 text-sm transition-colors ${
               active === c
-                ? "border-brand-electric bg-brand-electric text-navy-950"
-                : "border-line text-slate-300 hover:border-white/30 hover:text-white"
+                ? "border-primary bg-primary text-on-primary"
+                : "border-line text-muted hover:border-primary hover:text-primary-hover"
             }`}
           >
             {c}
@@ -42,19 +42,19 @@ export function BlogList({ posts, categories }: { posts: PostSummary[]; categori
       <ul className="grid gap-5 md:grid-cols-2">
         {visible.map((post) => (
           <li key={post.slug}>
-            <article className="group relative flex h-full flex-col rounded-3xl border border-line bg-navy-900/60 p-7 transition-colors hover:border-brand-electric/50">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+            <article className="group relative flex h-full flex-col rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-primary">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
                 <Badge>{post.category}</Badge>
                 <time dateTime={post.date}>{post.dateLabel}</time>
                 <span>{post.readingMinutes} min read</span>
               </div>
-              <h2 className="mt-5 font-display text-2xl font-medium text-white">
+              <h2 className="mt-5 font-display text-2xl font-medium text-foreground">
                 <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 after:content-['']">
                   {post.title}
                 </Link>
               </h2>
               <p className="mt-3 flex-1 leading-relaxed text-muted">{post.excerpt}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-electric">
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
                 Read article <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
             </article>

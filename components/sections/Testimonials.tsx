@@ -17,10 +17,10 @@ export function Testimonials() {
           {testimonials.map((t) => (
             <li key={`${t.name}-${t.company}`}>
               <figure className="surface h-full rounded-3xl p-7">
-                <Quote aria-hidden className="size-6 text-brand-electric" />
-                <blockquote className="mt-4 leading-relaxed text-slate-200">{t.quote}</blockquote>
+                <Quote aria-hidden className="size-6 text-primary" />
+                <blockquote className="mt-4 leading-relaxed text-foreground">{t.quote}</blockquote>
                 <figcaption className="mt-6 text-sm">
-                  <span className="font-medium text-white">{t.name}</span>
+                  <span className="font-medium text-foreground">{t.name}</span>
                   <span className="block text-muted">
                     {t.role}, {t.company}
                   </span>

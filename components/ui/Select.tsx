@@ -106,12 +106,12 @@ export function Select({ id, name, options, placeholder, defaultValue = "", inva
         aria-describedby={describedBy}
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={onKeyDown}
-        className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-navy-950/60 px-4 py-3 text-left transition-colors hover:border-white/25 focus:border-brand-electric focus:outline-none aria-expanded:border-brand-electric aria-[invalid=true]:border-red-400"
+        className="flex w-full items-center justify-between gap-3 min-h-11 rounded-xl border-[1.5px] border-line bg-surface px-4 py-2.5 text-left transition-colors hover:border-primary focus:border-primary focus:outline-none aria-expanded:border-primary aria-[invalid=true]:border-danger"
       >
-        <span className={value ? "text-white" : "text-slate-500"}>{value || placeholder}</span>
+        <span className={value ? "text-foreground" : "text-muted"}>{value || placeholder}</span>
         <ChevronDown
           aria-hidden
-          className={`size-4 shrink-0 text-brand-electric transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`size-4 shrink-0 text-primary transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -120,7 +120,7 @@ export function Select({ id, name, options, placeholder, defaultValue = "", inva
           id={listId}
           role="listbox"
           aria-label={placeholder}
-          className="absolute z-30 mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-white/10 bg-navy-900/95 p-1.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          className="absolute z-30 mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.9)] "
         >
           {options.map((opt, i) => {
             const selected = opt === value;
@@ -133,11 +133,11 @@ export function Select({ id, name, options, placeholder, defaultValue = "", inva
                 onPointerEnter={() => setActive(i)}
                 onClick={() => choose(opt)}
                 className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
-                  i === active ? "bg-brand-electric/15 text-white" : "text-slate-300"
+                  i === active ? "bg-primary-soft text-foreground" : "text-muted"
                 }`}
               >
                 {opt}
-                {selected && <Check aria-hidden className="size-4 text-brand-electric" />}
+                {selected && <Check aria-hidden className="size-4 text-primary" />}
               </li>
             );
           })}

@@ -51,7 +51,7 @@ export function NewsletterForm() {
       <label htmlFor="newsletter-email" className="sr-only">
         Email address
       </label>
-      <div className="flex gap-2 rounded-full border border-white/15 bg-navy-950/60 p-1.5 focus-within:border-brand-electric">
+      <div className="flex gap-2 rounded-xl border-[1.5px] border-line bg-surface p-1.5 focus-within:border-primary">
         <input
           id="newsletter-email"
           name="email"
@@ -61,7 +61,7 @@ export function NewsletterForm() {
           required
           aria-invalid={status === "error" ? true : undefined}
           aria-describedby="newsletter-status"
-          className="min-w-0 flex-1 bg-transparent px-4 text-white placeholder:text-slate-500 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent px-4 text-foreground placeholder:text-muted focus:outline-none"
         />
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <input name="website" tabIndex={-1} autoComplete="off" />
@@ -69,7 +69,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="bg-brand-gradient inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium text-white disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-on-primary disabled:opacity-60"
         >
           {status === "loading" ? <Loader2 aria-hidden className="size-4 animate-spin" /> : null}
           Subscribe
@@ -78,7 +78,7 @@ export function NewsletterForm() {
       <p
         id="newsletter-status"
         role={status === "error" ? "alert" : "status"}
-        className={`mt-3 min-h-5 pl-4 text-sm ${status === "error" ? "text-red-400" : "text-emerald-400"}`}
+        className={`mt-3 min-h-5 pl-4 text-sm ${status === "error" ? "text-red-400" : "text-success"}`}
       >
         {status === "success" || status === "error" ? message : ""}
       </p>

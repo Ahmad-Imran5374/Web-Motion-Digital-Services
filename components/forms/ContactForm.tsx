@@ -9,7 +9,7 @@ import { budgetOptions, validateContact, type ContactInput, type FieldErrors } f
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldCls =
-  "mt-2 w-full rounded-xl border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder:text-slate-500 transition-colors focus:border-brand-electric focus:outline-none aria-[invalid=true]:border-red-400";
+  "mt-2 min-h-11 w-full rounded-xl border-[1.5px] border-line bg-surface px-4 py-2.5 text-foreground placeholder:text-muted transition-colors focus:border-primary focus:outline-none aria-[invalid=true]:border-danger";
 
 export function ContactForm({ services }: { services: { slug: string; title: string }[] }) {
   const params = useSearchParams();
@@ -75,15 +75,15 @@ export function ContactForm({ services }: { services: { slug: string; title: str
   if (status === "success") {
     return (
       <div role="status" className="surface rounded-3xl p-10 text-center">
-        <CheckCircle2 aria-hidden className="mx-auto size-12 text-emerald-400" />
-        <h2 className="mt-5 font-display text-3xl text-white">Thank you, we&apos;ve got your message</h2>
+        <CheckCircle2 aria-hidden className="mx-auto size-12 text-success" />
+        <h2 className="mt-5 font-display text-3xl text-foreground">Thank you, we&apos;ve got your message</h2>
         <p className="mx-auto mt-3 max-w-md text-muted">
           Our team will reach out to you within 24 hours.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-8 text-sm text-brand-electric underline-offset-4 hover:underline"
+          className="mt-8 text-sm text-primary underline-offset-4 hover:underline"
         >
           Send another message
         </button>
@@ -105,21 +105,21 @@ export function ContactForm({ services }: { services: { slug: string; title: str
   return (
     <form onSubmit={onSubmit} noValidate className="surface space-y-5 rounded-3xl p-6 sm:p-9" aria-busy={status === "loading"}>
       {intent === "consultation" && (
-        <p className="rounded-xl bg-brand-electric/10 px-4 py-3 text-sm text-brand-electric">
+        <p className="rounded-xl bg-primary-soft px-4 py-3 text-sm text-primary">
           Request a consultation: tell us a little about your project and we will arrange a call.
         </p>
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-medium text-slate-200">
+          <label htmlFor="name" className="text-[13px] font-semibold text-foreground">
             Name <span aria-hidden>*</span>
           </label>
           <input id="name" name="name" autoComplete="name" required className={fieldCls} {...err("name")} />
           {fieldError("name")}
         </div>
         <div>
-          <label htmlFor="email" className="text-sm font-medium text-slate-200">
+          <label htmlFor="email" className="text-[13px] font-semibold text-foreground">
             Email <span aria-hidden>*</span>
           </label>
           <input id="email" name="email" type="email" autoComplete="email" required className={fieldCls} {...err("email")} />
@@ -128,8 +128,8 @@ export function ContactForm({ services }: { services: { slug: string; title: str
       </div>
 
       <div>
-        <label htmlFor="company" className="text-sm font-medium text-slate-200">
-          Company <span className="text-slate-500">(optional)</span>
+        <label htmlFor="company" className="text-[13px] font-semibold text-foreground">
+          Company <span className="text-muted">(optional)</span>
         </label>
         <input id="company" name="company" autoComplete="organization" className={fieldCls} {...err("company")} />
         {fieldError("company")}
@@ -137,7 +137,7 @@ export function ContactForm({ services }: { services: { slug: string; title: str
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="service" className="text-sm font-medium text-slate-200">
+          <label htmlFor="service" className="text-[13px] font-semibold text-foreground">
             Service <span aria-hidden>*</span>
           </label>
           <Select
@@ -152,7 +152,7 @@ export function ContactForm({ services }: { services: { slug: string; title: str
           {fieldError("service")}
         </div>
         <div>
-          <label htmlFor="budget" className="text-sm font-medium text-slate-200">
+          <label htmlFor="budget" className="text-[13px] font-semibold text-foreground">
             Budget <span aria-hidden>*</span>
           </label>
           <Select
@@ -168,7 +168,7 @@ export function ContactForm({ services }: { services: { slug: string; title: str
       </div>
 
       <div>
-        <label htmlFor="message" className="text-sm font-medium text-slate-200">
+        <label htmlFor="message" className="text-[13px] font-semibold text-foreground">
           Project description <span aria-hidden>*</span>
         </label>
         <textarea
@@ -201,7 +201,7 @@ export function ContactForm({ services }: { services: { slug: string; title: str
       <button
         type="submit"
         disabled={status === "loading"}
-        className="bg-brand-gradient inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-7 font-medium text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="bg-primary hover:bg-primary-hover inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl px-7 font-semibold text-on-primary transition-opacity disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "loading" ? (
           <>

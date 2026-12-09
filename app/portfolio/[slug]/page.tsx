@@ -70,18 +70,18 @@ async function ProjectPageContent({ params }: { params: PageProps<"/portfolio/[s
           />
           <div className="space-y-10">
             <div>
-              <h2 className="text-sm font-medium uppercase tracking-widest text-slate-500">Highlights</h2>
+              <h2 className="text-sm font-medium uppercase tracking-widest text-muted">Highlights</h2>
               <ul className="mt-4 space-y-3">
                 {project.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 text-slate-200">
-                    <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-electric" />
+                  <li key={h} className="flex gap-3 text-foreground">
+                    <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
                     {h}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-medium uppercase tracking-widest text-slate-500">Technologies</h2>
+              <h2 className="text-sm font-medium uppercase tracking-widest text-muted">Technologies</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((t) => (
                   <li key={t}>
@@ -92,16 +92,16 @@ async function ProjectPageContent({ params }: { params: PageProps<"/portfolio/[s
             </div>
             {project.status && (
               <p className="text-sm text-muted">
-                <span className="text-slate-500">Status:</span> {project.status}
+                <span className="text-muted">Status:</span> {project.status}
               </p>
             )}
             {relatedServices.length > 0 && (
               <div>
-                <h2 className="text-sm font-medium uppercase tracking-widest text-slate-500">Related services</h2>
+                <h2 className="text-sm font-medium uppercase tracking-widest text-muted">Related services</h2>
                 <ul className="mt-4 space-y-2">
                   {relatedServices.map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`} className="inline-flex items-center gap-1.5 text-brand-electric hover:text-white">
+                      <Link href={`/services/${s.slug}`} className="inline-flex items-center gap-1.5 text-primary hover:text-primary-hover">
                         {s.title} <ArrowUpRight aria-hidden className="size-4" />
                       </Link>
                     </li>

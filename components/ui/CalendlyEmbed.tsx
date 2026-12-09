@@ -21,7 +21,7 @@ export function CalendlyEmbed({ className = "" }: { className?: string }) {
   }
 
   return (
-    <div className={`overflow-hidden rounded-3xl border border-line bg-navy-900 ${className}`}>
+    <div className={`overflow-hidden rounded-3xl border border-line bg-surface ${className}`}>
       <iframe
         src={src}
         title="Schedule a consultation"

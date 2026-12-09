@@ -15,7 +15,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "linear-gradient(135deg, #050816 0%, #0a1024 55%, #1a0f3d 100%)",
+          background: "#0B0F24",
           color: "#f8fafc",
         }}
       >
@@ -26,7 +26,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
             Software, AI & automation,
           </div>
-          <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, color: "#5b8cff" }}>
+          <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, color: "#8EA2FF" }}>
             engineered for outcomes.
           </div>
         </div>

@@ -12,7 +12,7 @@ export function ServicesOverview() {
           eyebrow="What we do"
           title={
             <span id="services-title">
-              Six ways we turn <span className="text-gradient">ideas into products</span>
+              Eight ways we turn <span className="text-primary">ideas into products</span>
             </span>
           }
           description="Focused capabilities that work on their own or together, from first prototype to a platform that scales."

@@ -19,10 +19,10 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Capabilities to take you from <span className="text-gradient">idea to scale</span>
+            Capabilities to take you from <span className="text-primary">idea to scale</span>
           </>
         }
-        description="Six focused services, delivered by engineers who care about the product, not just the code."
+        description="Eight focused services, delivered by engineers who care about the product, not just the code."
       />
       <section className="pb-12">
         <Container>

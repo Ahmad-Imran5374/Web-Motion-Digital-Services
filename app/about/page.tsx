@@ -24,7 +24,7 @@ export default function AboutPage() {
         eyebrow="About Web Motion Digital Services"
         title={
           <>
-            Engineers who care about <span className="text-gradient">outcomes</span>
+            Engineers who care about <span className="text-primary">outcomes</span>
           </>
         }
         description="Web Motion Digital Services is a software studio that designs and builds SaaS products, web applications, AI features and automation for businesses that want to move fast without cutting corners."
@@ -36,16 +36,16 @@ export default function AboutPage() {
             Mission and vision
           </h2>
           <div className="surface rounded-3xl p-8">
-            <Target aria-hidden className="size-7 text-brand-electric" />
-            <h3 className="mt-5 font-display text-2xl text-white">Our mission</h3>
+            <Target aria-hidden className="size-7 text-primary" />
+            <h3 className="mt-5 font-display text-2xl text-foreground">Our mission</h3>
             <p className="mt-3 leading-relaxed text-muted">
               To turn business ideas into dependable software, combining product thinking, solid engineering and safe
               AI so every release creates real value for the people who use it.
             </p>
           </div>
           <div className="surface rounded-3xl p-8">
-            <Telescope aria-hidden className="size-7 text-brand-lilac" />
-            <h3 className="mt-5 font-display text-2xl text-white">Our vision</h3>
+            <Telescope aria-hidden className="size-7 text-accent-text" />
+            <h3 className="mt-5 font-display text-2xl text-foreground">Our vision</h3>
             <p className="mt-3 leading-relaxed text-muted">
               A world where every growing business can use well-built, intelligent software without enterprise-sized
               budgets or complexity.
@@ -60,7 +60,7 @@ export default function AboutPage() {
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {aboutValues.map((v) => (
               <li key={v.title} className="surface rounded-3xl p-6">
-                <h3 className="font-medium text-white">{v.title}</h3>
+                <h3 className="font-medium text-foreground">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{v.description}</p>
               </li>
             ))}
@@ -74,7 +74,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {expertise.map((e) => (
               <div key={e.area} className="surface rounded-3xl p-7">
-                <h3 className="font-display text-xl text-white">{e.area}</h3>
+                <h3 className="font-display text-xl text-foreground">{e.area}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {e.items.map((i) => (
                     <li key={i}>
@@ -95,10 +95,10 @@ export default function AboutPage() {
             <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((m) => (
                 <li key={m.name} className="surface rounded-3xl p-6">
-                  <span className="flex size-16 items-center justify-center rounded-full bg-white/5 text-slate-400">
+                  <span className="flex size-16 items-center justify-center rounded-full bg-line text-muted">
                     <UserRound aria-hidden className="size-7" />
                   </span>
-                  <p className="mt-4 font-medium text-white">{m.name}</p>
+                  <p className="mt-4 font-medium text-foreground">{m.name}</p>
                   <p className="text-sm text-muted">{m.role}</p>
                 </li>
               ))}

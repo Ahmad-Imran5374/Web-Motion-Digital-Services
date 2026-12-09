@@ -63,8 +63,8 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
             <SectionHeading eyebrow="The challenge" title={<span id="problems-title">Problems we solve</span>} />
             <ul className="mt-8 space-y-4">
               {service.problems.map((p) => (
-                <li key={p} className="flex gap-3 leading-relaxed text-slate-300">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand-violet" />
+                <li key={p} className="flex gap-3 leading-relaxed text-muted">
+                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
                   {p}
                 </li>
               ))}
@@ -74,8 +74,8 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
             <SectionHeading eyebrow="Outcomes" title="What we deliver" />
             <ul className="mt-8 grid gap-3">
               {service.deliverables.map((d) => (
-                <li key={d} className="surface flex items-start gap-3 rounded-2xl px-5 py-4 text-slate-200">
-                  <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-electric" />
+                <li key={d} className="surface flex items-start gap-3 rounded-2xl px-5 py-4 text-foreground">
+                  <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
                   {d}
                 </li>
               ))}
@@ -103,8 +103,8 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
           <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
             {service.process.map((step, i) => (
               <li key={step.title} className="surface rounded-3xl p-6">
-                <span className="font-display text-3xl text-gradient">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 font-medium text-white">{step.title}</h3>
+                <span className="font-display text-3xl text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 font-medium text-foreground">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
               </li>
             ))}

@@ -13,8 +13,8 @@ export function Industries() {
         />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {industries.map((item) => (
-            <li key={item.name} className="bg-navy-900 p-6 transition-colors hover:bg-navy-800">
-              <h3 className="font-medium text-white">{item.name}</h3>
+            <li key={item.name} className="bg-surface p-6 transition-colors hover:bg-primary-soft">
+              <h3 className="font-medium text-foreground">{item.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
             </li>
           ))}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Urbanist } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -7,9 +7,11 @@ import { VisitTracker } from "@/components/layout/VisitTracker";
 import { services } from "@/data/services";
 import { siteConfig } from "@/lib/site";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Urbanist({ variable: "--font-display", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
+
+/** Applies the saved theme before first paint so there is no light/dark flash. */
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -60,7 +62,7 @@ const structuredData = [
     url: siteConfig.url,
     description: siteConfig.description,
     slogan: siteConfig.tagline,
-    logo: `${siteConfig.url}/webmotion-app-512.png`,
+    logo: `${siteConfig.url}/brand/webmotion-app-512.png`,
     image: `${siteConfig.url}/opengraph-image`,
     ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
     telephone: siteConfig.whatsapp.tel,
@@ -97,8 +99,11 @@ const structuredData = [
 ];
 
 export const viewport: Viewport = {
-  themeColor: "#050816",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0F24" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -106,8 +111,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <script
           type="application/ld+json"

@@ -304,6 +304,98 @@ export const services: Service[] = [
     ],
     projectSlugs: ["dzbnb", "sudduth-reality", "dentment", "kultur-tonight"],
   },
+  {
+    slug: "motion-graphics",
+    title: "Motion Graphics",
+    shortTitle: "Motion Graphics",
+    summary:
+      "Animated explainers, product demos and interface motion that make your message land in seconds.",
+    seoDescription:
+      "Motion graphics services: animated explainers, product demo videos, social clips and website animation by Web Motion Digital Services.",
+    icon: "clapperboard",
+    problems: [
+      "A product that is hard to explain in text alone.",
+      "Static pages and ads that get scrolled past.",
+      "Brand assets that never made it into video.",
+      "Interface animation that feels slow or inconsistent.",
+    ],
+    deliverables: [
+      "Storyboards and script for every piece",
+      "Animated explainer and product demo videos",
+      "Social media clips in every required format",
+      "Logo stings and brand animation",
+      "Website and interface animation, built to be accessible",
+      "Source files and a clean hand-off",
+    ],
+    technologies: ["After Effects", "Lottie", "Framer Motion", "SVG", "Next.js", "Figma"],
+    process: standardProcess(
+      "Storyboard, style frames and animation delivered in reviewable rounds so you approve direction early.",
+    ),
+    faqs: [
+      {
+        question: "How long does a motion graphics project take?",
+        answer:
+          "Short clips usually take one to two weeks and explainers two to four, depending on length and revisions. We confirm timing after discovery.",
+      },
+      {
+        question: "Can you animate our existing brand?",
+        answer:
+          "Yes. We work from your brand guidelines, or help define motion principles if you don't have them yet.",
+      },
+      {
+        question: "Do you also build the website animation?",
+        answer:
+          "Yes. The same team designs the motion and implements it in code, with reduced-motion support built in.",
+      },
+    ],
+    projectSlugs: ["dzbnb", "sudduth-reality", "dentment", "kultur-tonight"],
+  },
+  {
+    slug: "digital-marketing",
+    title: "Digital Marketing",
+    shortTitle: "Digital Marketing",
+    summary:
+      "SEO, content and campaigns that bring qualified visitors to your site and turn them into enquiries.",
+    seoDescription:
+      "Digital marketing services: technical SEO, content, paid campaigns, analytics and conversion optimization by Web Motion Digital Services.",
+    icon: "megaphone",
+    problems: [
+      "A good website that nobody finds.",
+      "Traffic that doesn't convert into enquiries.",
+      "Campaigns you can't measure or attribute.",
+      "No time to publish content consistently.",
+    ],
+    deliverables: [
+      "Technical SEO audit and fixes",
+      "Keyword and content strategy",
+      "Landing pages built for conversion",
+      "Paid search and social campaign setup",
+      "Analytics, goal tracking and monthly reporting",
+      "Conversion rate testing and iteration",
+    ],
+    technologies: ["Google Search Console", "Google Analytics", "Google Ads", "Meta Ads", "Next.js", "Schema.org"],
+    process: standardProcess(
+      "Measured campaigns and site improvements shipped monthly, guided by your analytics rather than assumptions.",
+    ),
+    faqs: [
+      {
+        question: "How soon will we see SEO results?",
+        answer:
+          "SEO compounds over time. Technical fixes can show impact within weeks, while content-led growth typically takes three to six months.",
+      },
+      {
+        question: "Do you guarantee rankings?",
+        answer:
+          "No. Nobody can honestly guarantee rankings. We commit to the work, transparent reporting and measurable improvements.",
+      },
+      {
+        question: "Can marketing be combined with a website build?",
+        answer:
+          "Yes. Building SEO and tracking in from the start is cheaper and more effective than retrofitting it.",
+      },
+    ],
+    projectSlugs: ["dzbnb", "sudduth-reality", "dentment", "kultur-tonight"],
+  },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

@@ -64,29 +64,29 @@ async function BlogPostPageContent({ params }: { params: PageProps<"/blog/[slug]
     <>
       <article className="pb-12 pt-40 sm:pt-48">
         <Container className="max-w-3xl">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted hover:text-white">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary-hover">
             <ArrowLeft aria-hidden className="size-4" /> All articles
           </Link>
           <header className="mt-8">
-            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500">
+            <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
               <Badge>{post.category}</Badge>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span>{post.readingMinutes} min read</span>
             </div>
-            <h1 className="mt-6 font-display text-4xl font-medium leading-tight text-white sm:text-5xl">{post.title}</h1>
+            <h1 className="mt-6 font-display text-4xl font-medium leading-tight text-foreground sm:text-5xl">{post.title}</h1>
             <p className="mt-5 text-xl leading-relaxed text-muted">{post.excerpt}</p>
           </header>
           <div className="mt-12 space-y-10">
             {post.sections.map((s, i) => (
               <section key={i}>
-                {s.heading && <h2 className="font-display text-2xl font-medium text-white">{s.heading}</h2>}
+                {s.heading && <h2 className="font-display text-2xl font-medium text-foreground">{s.heading}</h2>}
                 {s.paragraphs.map((p) => (
-                  <p key={p} className="mt-4 text-lg leading-relaxed text-slate-300">
+                  <p key={p} className="mt-4 text-lg leading-relaxed text-muted">
                     {p}
                   </p>
                 ))}
                 {s.list && (
-                  <ul className="mt-4 list-disc space-y-2 pl-6 text-lg leading-relaxed text-slate-300 marker:text-brand-electric">
+                  <ul className="mt-4 list-disc space-y-2 pl-6 text-lg leading-relaxed text-muted marker:text-primary">
                     {s.list.map((li) => (
                       <li key={li}>{li}</li>
                     ))}
@@ -95,7 +95,7 @@ async function BlogPostPageContent({ params }: { params: PageProps<"/blog/[slug]
               </section>
             ))}
           </div>
-          <p className="mt-14 border-t border-line pt-6 text-sm text-slate-500">Written by {post.author}</p>
+          <p className="mt-14 border-t border-line pt-6 text-sm text-muted">Written by {post.author}</p>
         </Container>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </article>

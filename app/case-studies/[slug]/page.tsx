@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-4 py-10 md:grid-cols-[220px_1fr] md:gap-10">
-      <h2 className="text-sm font-medium uppercase tracking-widest text-brand-electric">{label}</h2>
-      <div className="text-lg leading-relaxed text-slate-300">{children}</div>
+      <h2 className="text-sm font-medium uppercase tracking-widest text-primary">{label}</h2>
+      <div className="text-lg leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -79,7 +79,7 @@ async function CaseStudyPageContent({ params }: { params: PageProps<"/case-studi
             <ul className="space-y-3">
               {cs.implementation.map((i) => (
                 <li key={i} className="flex gap-3">
-                  <span aria-hidden className="mt-3 size-1.5 shrink-0 rounded-full bg-brand-violet" />
+                  <span aria-hidden className="mt-3 size-1.5 shrink-0 rounded-full bg-accent" />
                   {i}
                 </li>
               ))}
@@ -98,7 +98,7 @@ async function CaseStudyPageContent({ params }: { params: PageProps<"/case-studi
             <ul className="space-y-3">
               {cs.results.map((r) => (
                 <li key={r} className="flex gap-3">
-                  <Check aria-hidden className="mt-1.5 size-5 shrink-0 text-emerald-400" />
+                  <Check aria-hidden className="mt-1.5 size-5 shrink-0 text-success" />
                   {r}
                 </li>
               ))}

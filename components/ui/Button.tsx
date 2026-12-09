@@ -2,21 +2,20 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { isExternal } from "@/lib/site";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "dark";
 type Size = "md" | "lg";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-300";
+  "group inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150 ease-brand active:translate-y-px disabled:opacity-40";
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-brand-gradient text-white shadow-[0_8px_30px_-8px_rgba(91,140,255,0.7)] hover:shadow-[0_10px_40px_-6px_rgba(124,58,237,0.8)] hover:-translate-y-0.5",
-  secondary:
-    "border border-white/15 bg-white/5 text-white backdrop-blur hover:border-white/30 hover:bg-white/10",
-  ghost: "text-brand-electric hover:text-white",
+  primary: "bg-primary text-on-primary hover:bg-primary-hover",
+  secondary: "border-[1.5px] border-primary text-primary hover:bg-primary-soft",
+  ghost: "text-foreground hover:bg-primary-soft",
+  dark: "border-[1.5px] border-line bg-ink text-white hover:border-primary hover:bg-primary-hover hover:text-on-primary",
 };
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-[15px]",
+  md: "h-11 px-[18px] text-sm",
+  lg: "h-11 px-5 text-[15px]",
 };
 
 type ButtonLinkProps = {

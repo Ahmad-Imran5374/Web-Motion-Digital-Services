@@ -20,8 +20,8 @@ export function PortfolioGrid() {
             onClick={() => setActive(c)}
             className={`rounded-full border px-4 py-2 text-sm transition-colors ${
               active === c
-                ? "border-brand-electric bg-brand-electric text-navy-950"
-                : "border-line text-slate-300 hover:border-white/30 hover:text-white"
+                ? "border-primary bg-primary text-on-primary"
+                : "border-line text-muted hover:border-primary hover:text-primary-hover"
             }`}
           >
             {c}

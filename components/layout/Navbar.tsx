@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { mainNav, siteConfig } from "@/lib/site";
+import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { mainNav, quoteHref, siteConfig } from "@/lib/site";
 
 type NavService = { slug: string; shortTitle: string; title: string };
 
@@ -31,24 +32,24 @@ export function Navbar({ services }: { services: NavService[] }) {
   }, [open]);
 
   const linkCls = (href: string) =>
-    `rounded-full px-3 py-2 text-sm transition-colors hover:text-white ${
-      pathname === href || pathname.startsWith(href + "/") ? "text-white" : "text-slate-300"
+    `rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 hover:text-foreground ${
+      pathname === href || pathname.startsWith(href + "/") ? "text-foreground" : "text-muted"
     }`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-background/90 backdrop-blur-md">
       <a
         href="#main"
-        className="sr-only rounded-full bg-white px-4 py-2 text-sm font-medium text-navy-950 focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+        className="sr-only rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-navy-900/70 pl-5 pr-2.5 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+        className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between gap-6 px-5 lg:px-6"
       >
         <Link href="/" aria-label="Web Motion Digital Services home" className="shrink-0">
-          <Image src="/images/webmotion-logo-dark.svg" alt="Web Motion Digital Services" width={520} height={120} className="h-8 w-auto" priority />
+          <Logo />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -58,12 +59,12 @@ export function Navbar({ services }: { services: NavService[] }) {
               <ChevronDown aria-hidden className="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
             </Link>
             <div className="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-2xl border border-white/10 bg-navy-900/95 p-2 shadow-2xl backdrop-blur-xl">
+              <ul className="rounded-2xl border border-line bg-surface p-2 shadow-lg ">
                 {services.map((s) => (
                   <li key={s.slug}>
                     <Link
                       href={`/services/${s.slug}`}
-                      className="block rounded-xl px-4 py-2.5 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+                      className="block rounded-xl px-4 py-2.5 text-sm text-muted transition-colors hover:bg-primary-soft hover:text-foreground"
                     >
                       {s.title}
                     </Link>
@@ -82,13 +83,14 @@ export function Navbar({ services }: { services: NavService[] }) {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {/* Wrapper (not a className on the button) hides it reliably below sm. */}
           <div className="hidden sm:block">
-            <ButtonLink href={siteConfig.bookingUrl}>Book a Consultation</ButtonLink>
+            <ButtonLink href={quoteHref}>Get a quote</ButtonLink>
           </div>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/10 text-white lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl border-[1.5px] border-line text-foreground lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -102,23 +104,23 @@ export function Navbar({ services }: { services: NavService[] }) {
       {open && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-3 max-h-[calc(100dvh-6.5rem)] max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-navy-900/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
+          className="mx-5 my-3 max-h-[calc(100dvh-7rem)] sm:mx-auto max-w-[1200px] overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-lg lg:hidden"
         >
-          <p className="px-3 pb-2 pt-1 text-xs font-medium uppercase tracking-widest text-slate-500">Services</p>
+          <p className="px-3 pb-2 pt-1 text-xs font-medium uppercase tracking-widest text-muted">Services</p>
           <ul>
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="block rounded-xl px-3 py-3 text-slate-200 hover:bg-white/5">
+                <Link href={`/services/${s.slug}`} className="block rounded-xl px-3 py-3 text-foreground hover:bg-primary-soft">
                   {s.title}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="my-3 h-px bg-white/10" />
+          <div className="my-3 h-px bg-line" />
           <ul>
             {mainNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block rounded-xl px-3 py-3 text-slate-200 hover:bg-white/5">
+                <Link href={item.href} className="block rounded-xl px-3 py-3 text-foreground hover:bg-primary-soft">
                   {item.label}
                 </Link>
               </li>

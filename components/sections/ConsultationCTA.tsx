@@ -12,13 +12,11 @@ export function ConsultationCTA({
   return (
     <section aria-labelledby="cta-title" className="py-16 sm:py-24">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-navy-900 px-6 py-16 text-center sm:px-16 sm:py-20">
-          <div aria-hidden className="absolute -left-20 -top-20 -z-10 size-96 rounded-full bg-brand-blue/30 blur-[110px]" />
-          <div aria-hidden className="absolute -bottom-24 -right-16 -z-10 size-96 rounded-full bg-brand-violet/35 blur-[110px]" />
-          <h2 id="cta-title" className="mx-auto max-w-2xl font-display text-4xl font-medium leading-tight text-white sm:text-5xl">
+        <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-16 text-center sm:px-16 sm:py-20">
+          <h2 id="cta-title" className="mx-auto max-w-2xl font-display text-4xl font-medium leading-tight text-foreground sm:text-5xl">
             {title}
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-slate-300">{description}</p>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-muted">{description}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <ButtonLink href={siteConfig.bookingUrl} size="lg">
               Book a Consultation
@@ -27,13 +25,13 @@ export function ConsultationCTA({
               Get a Project Quote
             </ButtonLink>
           </div>
-          <p className="mt-6 text-sm text-slate-400">
+          <p className="mt-6 text-sm text-muted">
             Prefer not to book a call?{" "}
             <a
               href={siteConfig.formUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand-electric underline-offset-4 hover:underline"
+              className="text-primary underline-offset-4 hover:underline"
             >
               Fill our quick form
             </a>
@@ -42,7 +40,7 @@ export function ConsultationCTA({
               href={siteConfig.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand-electric underline-offset-4 hover:underline"
+              className="text-primary underline-offset-4 hover:underline"
             >
               message us on WhatsApp
             </a>
