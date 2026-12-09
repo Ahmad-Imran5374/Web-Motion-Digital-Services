@@ -1,4 +1,4 @@
-import { AppWindow, Clapperboard, Megaphone, BrainCircuit, CodeXml, Layers, Server, Workflow, type LucideIcon } from "lucide-react";
+import { AppWindow, Receipt, BrainCircuit, CodeXml, Layers, Server, Workflow, type LucideIcon } from "lucide-react";
 import type { ServiceIconName } from "@/types";
 
 const icons: Record<ServiceIconName, LucideIcon> = {
@@ -8,8 +8,7 @@ const icons: Record<ServiceIconName, LucideIcon> = {
   workflow: Workflow,
   server: Server,
   "code-xml": CodeXml,
-  clapperboard: Clapperboard,
-  megaphone: Megaphone,
+  receipt: Receipt,
 };
 
 export function ServiceIcon({ name, className = "size-6" }: { name: ServiceIconName; className?: string }) {

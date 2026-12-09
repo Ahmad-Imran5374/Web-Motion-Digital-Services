@@ -22,7 +22,7 @@ export default function ServicesPage() {
             Capabilities to take you from <span className="text-primary">idea to scale</span>
           </>
         }
-        description="Eight focused services, delivered by engineers who care about the product, not just the code."
+        description="Seven focused services, delivered by engineers who care about the product, not just the code."
       />
       <section className="pb-12">
         <Container>

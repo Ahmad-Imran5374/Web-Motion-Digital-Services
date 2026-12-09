@@ -7,8 +7,7 @@ export type ServiceIconName =
   | "workflow"
   | "server"
   | "code-xml"
-  | "clapperboard"
-  | "megaphone";
+  | "receipt";
 
 export type ProcessStep = { title: string; description: string };
 

@@ -9,16 +9,17 @@ import { quoteHref, siteConfig } from "@/lib/site";
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
 const headlineLines: { text: string; accent?: boolean }[] = [
-  { text: "Websites, motion" },
-  { text: "and marketing that" },
+  { text: "Websites, billing" },
+  { text: "software and" },
+  { text: "automation that" },
   { text: "move your business", accent: true },
   { text: "forward.", accent: true },
 ];
 
 const serviceStrip = [
   { label: "Website Design & Development", href: "/services/web-application-development" },
-  { label: "Motion Graphics", href: "/services/motion-graphics" },
-  { label: "Digital Marketing", href: "/services/digital-marketing" },
+  { label: "Billing Software", href: "/services/billing-software" },
+  { label: "SaaS Development", href: "/services/saas-development" },
   { label: "AI Automation", href: "/services/business-process-automation" },
   { label: "Custom Software", href: "/services/custom-software-development" },
 ];
@@ -52,18 +53,18 @@ export function Hero() {
 
             <h1
               id="hero-title"
-              className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl lg:text-[2.9rem] xl:text-[3.75rem]"
+              className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl md:text-6xl lg:text-[2.9rem] xl:text-[3.5rem]"
             >
               {headlineLines.map((l, i) => (
                 <span key={l.text} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
-                    className={`block whitespace-nowrap ${l.accent ? "text-primary" : ""} ${i === 3 ? "relative w-fit" : ""}`}
+                    className={`block whitespace-nowrap ${l.accent ? "text-primary" : ""} ${i === 4 ? "relative w-fit" : ""}`}
                     initial={reduce ? false : { y: "108%" }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.7, delay: 0.1 + i * 0.09, ease }}
                   >
                     {l.text}
-                    {i === 3 && (
+                    {i === 4 && (
                       <svg
                         aria-hidden
                         viewBox="0 0 220 14"
@@ -90,11 +91,11 @@ export function Hero() {
 
             <motion.div {...fade(0.55)} className="mt-8 max-w-xl">
               <p className="text-lg leading-7 text-foreground">
-                Web Motion Digital Services designs and builds fast, accessible websites, motion graphics and digital
-                marketing that turn visitors into customers.
+                Web Motion Digital Services designs and builds fast, accessible websites, billing software and automation
+                that turn visitors into customers.
               </p>
               <p className="mt-3 text-sm leading-5 text-muted">
-                Web design, web development, motion graphics, digital marketing, AI automation and custom software.
+                Web design, web development, billing software, SaaS, AI automation and custom software.
               </p>
             </motion.div>
 

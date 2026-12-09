@@ -150,8 +150,8 @@ export function HeroVisual() {
             <Float reduce={reduce} amp={6} dur={7.5} delay={0.6}>
               <div className="w-[262px] -rotate-3 rounded-2xl border border-line bg-surface p-4 shadow-md">
                 <div className="mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                  <span>motion.ts</span>
-                  <span className="rounded-full bg-primary-soft px-2 py-0.5 text-primary">ease</span>
+                  <span>invoice.ts</span>
+                  <span className="rounded-full bg-primary-soft px-2 py-0.5 text-primary">paid</span>
                 </div>
                 <div className="space-y-2 font-mono text-[11px] leading-none">
                   {[
@@ -257,7 +257,7 @@ export function HeroVisual() {
           <motion.div {...(reduce ? {} : enter(0.5))}>
             <Float reduce={reduce} amp={10} dur={5.5} delay={0.3}>
               <div className="w-[176px] rounded-2xl border border-line bg-surface p-4 shadow-lg">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Organic traffic</div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Monthly revenue</div>
                 <div className="mt-1 flex items-baseline gap-2">
                   <span className="font-display text-[26px] font-bold leading-none tracking-tight text-foreground">+128%</span>
                   <span className="text-[11px] font-semibold text-success">6 mo</span>
@@ -287,7 +287,7 @@ export function HeroVisual() {
                 <path d="M4 3l16 7-7 2.5L10 20z" />
               </svg>
               <span className="ml-5 -mt-1 inline-block rounded-full bg-accent px-3 py-1 text-[11px] font-semibold text-ink">
-                Motion
+                Design
               </span>
             </Float>
           </motion.div>
