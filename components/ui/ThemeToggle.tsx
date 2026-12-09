@@ -6,20 +6,14 @@ import { useSyncExternalStore } from "react";
 function subscribe(cb: () => void) {
   const mo = new MutationObserver(cb);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  mq.addEventListener("change", cb);
-  return () => {
-    mo.disconnect();
-    mq.removeEventListener("change", cb);
-  };
+  return () => mo.disconnect();
 }
 
 function isDark() {
-  const t = document.documentElement.dataset.theme;
-  return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return document.documentElement.dataset.theme === "dark";
 }
 
-/** Manual light/dark toggle. Defaults to the OS preference; the choice is remembered. */
+/** Manual light/dark toggle. Light by default; the choice is remembered. */
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
   const toggle = () => {

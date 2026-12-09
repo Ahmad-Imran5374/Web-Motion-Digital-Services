@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens: WebMotion theme (light default, dark via OS or manual toggle) ---------- */
+/* ---------- Design tokens: WebMotion theme (light by default, dark via manual toggle) ---------- */
 :root {
   --bg: #f6f7fb;
   --surface: #ffffff;
@@ -50,28 +50,6 @@
   --danger: #ff6b6b;
   --wordmark-accent: #8ea2ff;
   color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0f24;
-    --surface: #151a36;
-    --border: #2a3050;
-    --text: #eef0fa;
-    --text-muted: #a9b0c8;
-    --primary: #8ea2ff;
-    --primary-hover: #b3c0ff;
-    --primary-soft: #1d2447;
-    --on-primary: #0b0f24;
-    --accent: #ff8a6e;
-    --accent-text: #ff8a6e;
-    --accent-soft: #3a2220;
-    --success: #3dd68c;
-    --warning: #f5b544;
-    --danger: #ff6b6b;
-    --wordmark-accent: #8ea2ff;
-    color-scheme: dark;
-  }
 }
 
 @theme inline {

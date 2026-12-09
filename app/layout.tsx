@@ -99,11 +99,8 @@ const structuredData = [
 ];
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0F24" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#F6F7FB",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

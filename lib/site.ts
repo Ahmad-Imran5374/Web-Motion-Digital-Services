@@ -29,10 +29,10 @@ export const siteConfig = {
     "Brampton Ontario software company",
     "Canada software development",
   ],
-  // Canonical origin is https://www.webmotiondigitalservices.com (apex redirects to www). Production falls back to it if the env var is unset.
+  // Canonical origin is the Vercel URL until a custom domain is attached. Production falls back to it if the env var is unset.
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.NODE_ENV === "production" ? "https://www.webmotiondigitalservices.com" : "http://localhost:3000")
+    (process.env.NODE_ENV === "production" ? "https://webmotiondigitalservices.vercel.app" : "http://localhost:3000")
   ).replace(/\/$/, ""),
   /** Calendly / Cal.com / any scheduling URL. Falls back to the contact form. */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "/contact?intent=consultation",
